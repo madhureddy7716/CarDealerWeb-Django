@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %} | Contact Us {% endblock %}
+{% block content %}
+
+<!-- Sub banner start -->
+<div class="sub-banner overview-bgi">
+    <div class="container breadcrumb-area">
+        <div class="breadcrumb-areas">
+            <h1>Contact Us</h1>
+            <ul class="breadcrumbs">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li class="active">Contact Us</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- Sub Banner end -->
+
+<!-- Contact start -->
+<div class="contact-2 content-area-5">
+    <div class="container">
+        <div class="main-title text-center">
+            <h1>Contact <span>Us</span></h1>
+        </div>
+
+        <form action="{% url 'contact' %}" method="POST">
+            {% csrf_token %}
+            {% include 'includes/messages.html' %}
+
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="row">
+
+                        <!-- FIRST NAME -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="text" name="first_name" class="form-control"
+                                       placeholder="First Name" required>
+                            </div>
+                        </div>
+
+                        <!-- LAST NAME -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="text" name="last_name" class="form-control"
+                                       placeholder="Last Name">
+                            </div>
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="email" name="email" class="form-control"
+                                       placeholder="Email Address" required>
+                            </div>
+                        </div>
+
+                        <!-- PHONE -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="text" name="phone" class="form-control"
+                                       placeholder="Phone Number">
+                            </div>
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <textarea name="message" class="form-control"
+                                          placeholder="Write your message" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- SUBMIT -->
+                        <div class="col-md-12 text-center">
+                            <button type="submit" class="btn btn-md button-theme">
+                                Send Message
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CONTACT INFO -->
+                <div class="col-lg-5">
+                    <div class="contact-info-2">
+                        <div class="ci-box">
+                            <i class="flaticon-phone"></i>
+                            <h5>Phone</h5>
+                            <p>+1 8556 552 6969</p>
+                        </div>
+
+                        <div class="ci-box">
+                            <i class="flaticon-mail"></i>
+                            <h5>Email</h5>
+                            <p>madhu@gmail.com</p>
+                        </div>
+
+                        <div class="ci-box">
+                            <i class="flaticon-earth"></i>
+                            <h5>Website</h5>
+                            <p>https://digital-profile-two.vercel.app/</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Contact end -->
+
+{% endblock %}
